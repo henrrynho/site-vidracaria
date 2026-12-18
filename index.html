@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="VITRA — vidraçaria em Campinas. Box de banheiro, espelhos, envidraçamento de sacada, portas e divisórias de vidro sob medida. Monte seu pedido de orçamento com foto e medidas.">
+<link rel="icon" href="data:,">
+<title>VITRA Vidraçaria em Campinas | Box, espelhos e sacadas sob medida</title>
+<link rel="preload" as="image" type="image/webp" href="a-313505bf70.webp" media="(max-width:820px)">
+<link rel="preload" as="image" href="a-02c96f8088.jpg" media="(min-width:821px)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..820&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=" js";</script>
+<style>
+:root{
+  --ink:#0d120f; --ink2:#141a16; --paper:#e9ebe3; --paper2:#dfe3d6;
+  --glass:#2e6b50; --edge:#a8d8bc; --wa:#0d6e46; --wa2:#128a5c;
+  --line-d:rgba(233,235,227,.16); --line-l:rgba(13,18,15,.16);
+  --mut-d:#a7b0a4; --mut-l:#55604f;
+  --sans:"Archivo",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --pad:clamp(20px,4.5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-weight:420;line-height:1.6;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+::selection{background:var(--edge);color:var(--ink)}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--edge);outline-offset:3px}
+section[id]{scroll-margin-top:96px}
+.wrap{padding-left:var(--pad);padding-right:var(--pad);max-width:1600px;margin:0 auto}
+.mono{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--paper);color:var(--ink);padding:12px 18px;font-weight:700;transition:top .3s}
+.skip:focus{top:14px}
+
+/* barras de cinema da abertura */
+.bar{position:fixed;left:0;right:0;height:13vh;background:#000;z-index:120;pointer-events:none;display:none}
+.js .bar{display:block;animation:barout 1.1s cubic-bezier(.76,0,.24,1) .25s forwards}
+.bar.top{top:0;transform-origin:50% 0}.bar.bot{bottom:0;transform-origin:50% 100%}
+@keyframes barout{to{transform:scaleY(0);visibility:hidden}}
+.grain{position:fixed;inset:-60px;z-index:110;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 9s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(16px,-20px)}60%{transform:translate(-12px,-14px)}80%{transform:translate(20px,18px)}}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--edge);z-index:115;transform:scaleX(0);transform-origin:0 50%}
+
+/* revelações: máscara nas manchetes, fade discreto no resto */
+.mask{display:block;overflow:hidden}
+.mask>span{display:block;transform:translateY(110%);transition:transform 1.15s cubic-bezier(.19,1,.22,1)}
+.in .mask>span,.mask.in>span{transform:none}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .bar{display:none!important}
+  .mask>span{transform:none}
+  .js .rv{opacity:1;transform:none}
+  .scrub .w{opacity:1!important}
+}
+
+/* cabeçalho em blend: inverte sobre seções claras */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:100;color:#fff;mix-blend-mode:difference;transition:background .35s,box-shadow .35s}
+header.nav.scrolled{mix-blend-mode:normal;background:rgba(13,18,15,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(233,235,227,.14),0 18px 40px -24px rgba(0,0,0,.7)}
+.nav-in{display:flex;align-items:center;gap:28px;padding-top:20px;padding-bottom:20px;transition:padding .35s}
+header.nav.scrolled .nav-in{padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1;color:#fff}
+.logo .word{font-weight:800;font-stretch:118%;font-size:1.28rem;letter-spacing:.14em}
+.logo small{display:block;font-family:var(--mono);font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin-top:4px}
+nav.links{margin-left:auto;display:flex;gap:2px;align-items:center}
+nav.links a{text-decoration:none;font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;padding:12px 14px;min-height:44px;display:inline-flex;align-items:center;color:#fff;opacity:1;transition:opacity .25s}
+nav.links a:hover{opacity:1}
+nav.links a.nav-cta{border:1px solid rgba(255,255,255,.7);border-radius:99px;padding:11px 20px;margin-left:14px;opacity:1;gap:8px;transition:background .3s,color .3s}
+nav.links a.nav-cta:hover{background:#fff;color:#000}
+.wa-ico{width:18px;height:18px;flex:none}
+@media(max-width:860px){nav.links a:not(.nav-cta){display:none}.logo small{display:none}nav.links a.nav-cta{margin-left:0;padding:10px 16px}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:.95rem;letter-spacing:.01em;padding:17px 30px;border-radius:99px;border:1px solid transparent;min-height:56px;transition:transform .25s,background .3s,color .3s,border-color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#eefaf2}
+.btn-wa:hover{background:var(--wa2)}
+.btn-line{border-color:rgba(233,235,227,.45);color:var(--paper);backdrop-filter:blur(6px)}
+.btn-line:hover{border-color:var(--edge);color:var(--edge)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--glass)}
+.btn-sm{padding:14px 24px;min-height:50px;font-size:.9rem}
+.wa-float{position:fixed;right:22px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:.92rem;padding:15px 24px;border-radius:99px;box-shadow:0 24px 48px -16px rgba(0,0,0,.65);transition:transform .25s,background .3s}
+.wa-float:hover{transform:translateY(-2px);background:var(--wa2)}
+.wa-float .wa-ico{width:22px;height:22px}
+@media(max-width:640px){.wa-float{right:16px;padding:0;width:57px;height:57px;justify-content:center}.wa-float span{display:none}}
+
+/* ===== HERO com vídeo ===== */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;background:#000}
+.hero-media{position:absolute;inset:0;z-index:-2;background:#0a0f0c url("a-02c96f8088.jpg") center/cover no-repeat}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-slides{display:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(0deg,rgba(5,8,6,.92) 0%,rgba(5,8,6,.35) 34%,transparent 58%),
+  linear-gradient(90deg,rgba(5,8,6,.55) 0%,transparent 55%),
+  linear-gradient(180deg,rgba(5,8,6,.5) 0%,transparent 22%)}
+.hero-meta{position:absolute;top:96px;left:0;right:0;z-index:2}
+.hero-meta .wrap{display:flex;justify-content:space-between;gap:20px;color:rgba(233,235,227,.85)}
+.hero-meta .mono{display:flex;align-items:center;gap:10px}
+.rec{width:7px;height:7px;border-radius:50%;background:var(--edge);animation:rec 2.4s ease-in-out infinite}
+@keyframes rec{0%,100%{opacity:1}50%{opacity:.25}}
+@media(max-width:700px){.hero-meta{top:84px}.hero-meta .coords{display:none}}
+.hero-in{position:relative;z-index:2;width:100%;padding-top:150px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:clamp(28px,5vw,90px);align-items:end}
+h1{margin:0;font-weight:780;font-stretch:112%;font-size:clamp(3.4rem,9.2vw,9rem);line-height:.94;letter-spacing:-.015em;text-transform:uppercase}
+h1 .outline{color:transparent;-webkit-text-stroke:2px var(--paper)}
+h1 .edge{color:var(--edge)}
+.hero-side p{margin:0 0 26px;font-size:1.06rem;font-weight:380;color:#d8dcd0;max-width:26rem}
+.hero-side p b{color:#fff;font-weight:700}
+.hero-ctas{display:flex;flex-direction:column;align-items:stretch;gap:12px;max-width:26rem}
+.hero-bar{position:relative;z-index:2;margin-top:clamp(36px,6vh,64px);border-top:1px solid rgba(233,235,227,.28);backdrop-filter:blur(4px);background:linear-gradient(0deg,rgba(5,8,6,.45),transparent)}
+.hero-bar-in{display:flex;align-items:center;gap:8px;min-height:64px}
+.hero-index{display:flex;gap:4px;flex-wrap:wrap}
+.hero-index a{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:rgba(233,235,227,.8);padding:12px 12px;min-height:44px;display:inline-flex;align-items:center;gap:8px;transition:color .25s}
+.hero-index a i{font-style:normal;color:var(--edge)}
+.hero-index a:hover{color:#fff}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-side p{max-width:34rem}
+  .hero-ctas{flex-direction:row;flex-wrap:wrap;max-width:none}
+  .hero-ctas .btn{flex:1 1 240px}
+}
+@media(max-width:640px){
+  h1{font-size:clamp(2.9rem,14.5vw,4.2rem)}
+  .hero-index{display:none}
+  .hero-bar{display:none}
+  .hero-in{padding-top:128px}
+}
+
+/* ===== seções ===== */
+section{padding:clamp(84px,11vw,150px) 0;position:relative}
+.light{background:var(--paper);color:var(--ink)}
+.light2{background:var(--paper2);color:var(--ink)}
+.sec-top{display:flex;align-items:baseline;justify-content:space-between;gap:28px;margin-bottom:clamp(44px,6vw,80px);flex-wrap:wrap}
+h2{margin:0;font-weight:760;font-stretch:110%;font-size:clamp(2.6rem,6vw,5.4rem);line-height:.98;letter-spacing:-.012em;text-transform:uppercase}
+h2 .thin{font-weight:300;font-stretch:100%}
+.sec-note{max-width:24rem;font-size:1rem;font-weight:380;margin:0}
+.light .sec-note{color:var(--mut-l)}
+.dark-sec .sec-note{color:var(--mut-d)}
+
+/* manifesto + dores */
+.mani-grid{display:grid;grid-template-columns:.55fr 1.45fr;gap:clamp(30px,6vw,110px)}
+.mani-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--glass);padding-top:14px}
+.mani-label::before{content:"";display:block;width:44px;height:2px;background:var(--glass);margin-bottom:16px}
+.scrub{font-size:clamp(1.9rem,4.1vw,3.6rem);font-weight:640;font-stretch:104%;line-height:1.14;letter-spacing:-.01em;margin:0;max-width:22ch}
+.scrub .w{opacity:.16;transition:opacity .35s linear}
+.scrub .acc{color:var(--glass)}
+.dores{margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line-l)}
+.dor{display:grid;grid-template-columns:.55fr 1.45fr;gap:clamp(30px,6vw,110px);padding:30px 0;border-bottom:1px solid var(--line-l);align-items:baseline}
+.dor h3{margin:0;font-size:1.3rem;font-weight:700;font-stretch:105%}
+.dor h3 .n{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--glass);display:block;margin-bottom:8px;font-weight:500}
+.dor p{margin:0;color:var(--mut-l);font-weight:380;max-width:44rem}
+.dor p b{color:var(--ink);font-weight:700}
+@media(max-width:860px){.mani-grid,.dor{grid-template-columns:1fr;gap:18px}.scrub{max-width:none}}
+
+/* ===== serviços: índice expansível ===== */
+.serv-list{border-top:1px solid var(--line-d)}
+.serv{border-bottom:1px solid var(--line-d)}
+.serv-head{width:100%;display:grid;grid-template-columns:64px 1fr auto 44px;align-items:center;gap:clamp(14px,3vw,40px);text-align:left;padding:clamp(24px,3.4vw,40px) 4px;color:var(--paper);min-height:44px}
+.serv-head .idx{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--edge)}
+.serv-head .ttl{font-size:clamp(1.7rem,4.6vw,3.9rem);font-weight:720;font-stretch:108%;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em;transition:transform .45s cubic-bezier(.22,1,.36,1),color .3s}
+.serv-head .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut-d);text-align:right;max-width:13rem}
+.serv-head .plus{width:40px;height:40px;border:1px solid var(--line-d);border-radius:50%;position:relative;justify-self:end;transition:transform .5s cubic-bezier(.22,1,.36,1),background .3s,border-color .3s;flex:none}
+.serv-head .plus::before,.serv-head .plus::after{content:"";position:absolute;background:var(--paper);left:50%;top:50%}
+.serv-head .plus::before{width:14px;height:1.6px;transform:translate(-50%,-50%)}
+.serv-head .plus::after{width:1.6px;height:14px;transform:translate(-50%,-50%)}
+.serv-head:hover .ttl{transform:translateX(14px);color:#fff}
+.serv.open .plus{transform:rotate(135deg);background:var(--glass);border-color:var(--glass)}
+.serv-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.76,0,.24,1)}
+.serv.open .serv-panel{grid-template-rows:1fr}
+.serv-panel-in{overflow:hidden;min-height:0}
+.serv-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,80px);padding:6px 4px clamp(40px,5vw,64px) calc(64px + clamp(14px,3vw,40px))}
+.serv-body figure{margin:0;overflow:hidden;aspect-ratio:4/3}
+.serv-body figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.serv.open .serv-body figure img{transform:scale(1)}
+.serv-txt p{margin:0 0 24px;color:var(--mut-d);font-weight:380;font-size:1.05rem;max-width:34rem}
+.send-box{border-top:1px solid var(--line-d);padding-top:18px;margin-bottom:30px;color:#d8dcd0;max-width:34rem}
+.send-box b{font-family:var(--mono);font-weight:500;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--edge);display:block;margin-bottom:7px}
+.serv-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.serv-link{font-weight:700;font-size:.93rem;color:var(--paper);border-bottom:1px solid var(--glass);padding:12px 2px;min-height:44px;transition:color .25s,border-color .25s}
+.serv-link:hover{color:var(--edge);border-color:var(--edge)}
+#preview{position:fixed;left:0;top:0;width:340px;height:238px;z-index:60;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-58%) scale(.9) rotate(-2deg);transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1)}
+#preview.on{opacity:1;transform:translate(-50%,-58%) scale(1) rotate(-2deg)}
+#preview img{width:100%;height:100%;object-fit:cover}
+@media(max-width:980px){
+  .serv-head{grid-template-columns:40px 1fr 40px}
+  .serv-head .tag{display:none}
+  .serv-body{grid-template-columns:1fr;padding-left:4px}
+  .serv-body figure{aspect-ratio:16/10}
+  #preview{display:none}
+}
+
+/* ===== orçamento: prancha técnica ===== */
+.blueprint{background:
+  linear-gradient(rgba(13,18,15,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(13,18,15,.055) 1px,transparent 1px),
+  var(--paper);
+  background-size:56px 56px}
+.sim-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:start}
+@media(max-width:980px){.sim-grid{grid-template-columns:1fr}}
+.field{margin-bottom:28px}
+.field label{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;margin-bottom:4px;color:var(--glass);font-weight:500}
+.field select,.field input,.field textarea{width:100%;padding:14px 2px;border:0;border-bottom:1.5px solid rgba(13,18,15,.35);background:transparent;color:var(--ink);border-radius:0;min-height:52px;font-size:1.05rem;font-weight:550;transition:border-color .3s}
+.field select{appearance:none;color-scheme:light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232e6b50' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:28px}
+.field option{background:#f7f8f1;color:#0d120f}
+/* lista de opções própria: fundo claro, texto escuro, sempre legível */
+.csel{position:relative}
+.csel-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:14px 2px;border:0;border-bottom:1.5px solid rgba(13,18,15,.35);background:transparent;color:var(--ink);border-radius:0;min-height:52px;font-size:1.05rem;font-weight:550;transition:border-color .3s}
+.csel-btn:focus{outline:none;border-bottom-color:var(--glass)}
+.csel-btn .chev{flex:none;width:12px;height:8px;transition:transform .3s}
+.csel.open .csel-btn{border-bottom-color:var(--glass)}
+.csel.open .chev{transform:rotate(180deg)}
+.csel-list{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:80;margin:0;padding:6px;list-style:none;background:#f7f8f1;color:var(--ink);border:1px solid rgba(13,18,15,.18);box-shadow:0 34px 70px -24px rgba(13,18,15,.5);max-height:340px;overflow:auto}
+.csel-list[hidden]{display:none}
+.csel-list li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 14px;font-size:1.02rem;font-weight:500;line-height:1.35;cursor:pointer;color:#0d120f}
+.csel-list li.active{background:#e3ecdd}
+.csel-list li[aria-selected="true"]{font-weight:750;color:var(--glass)}
+.csel-list li[aria-selected="true"]::after{content:"✓";font-weight:800;color:var(--glass)}
+.native-hidden{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none}
+.field textarea{min-height:62px;resize:vertical;font-weight:420}
+.field ::placeholder{color:rgba(13,18,15,.38);font-weight:380}
+.field :focus{outline:none;border-bottom-color:var(--glass)}
+.dims{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:end}
+.dims .x{font-size:1.7rem;font-weight:300;padding-bottom:10px;color:var(--glass)}
+.hint{font-size:.9rem;color:var(--mut-l);margin-top:12px;font-weight:380}
+.sim-note{font-size:.94rem;color:var(--mut-l);font-weight:380;margin-top:28px;border-top:1px solid var(--line-l);padding-top:20px;max-width:36rem}
+.err{color:#b23a1d;font-weight:650;font-size:.94rem;min-height:1.3em;margin-top:8px}
+.ficha{background:var(--ink);color:var(--paper);padding:clamp(28px,3.6vw,46px);position:sticky;top:96px;box-shadow:0 60px 110px -50px rgba(13,18,15,.55)}
+@media(max-width:980px){.ficha{position:static}}
+.ficha-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:1px solid var(--line-d);padding-bottom:16px;margin-bottom:8px}
+.ficha-head b{font-size:1.35rem;font-weight:740;font-stretch:108%;text-transform:uppercase;letter-spacing:.02em}
+.ficha-head span{font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--edge);white-space:nowrap}
+.diagram{position:relative;height:230px;display:flex;align-items:center;justify-content:center;
+  background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(233,235,227,.06) 27px 28px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(233,235,227,.06) 27px 28px)}
+.glass-rect{background:linear-gradient(135deg,rgba(46,107,80,.55),rgba(168,216,188,.34) 55%,rgba(233,235,227,.2));border:1.5px solid var(--edge);position:relative;transition:width .35s,height .35s}
+.glass-rect::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%)}
+.dim-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:var(--mut-d);border-top:1px dashed rgba(233,235,227,.3);padding-top:12px}
+.area-row{display:flex;align-items:baseline;gap:16px;padding:20px 0 6px;flex-wrap:wrap}
+.area-row .calc{font-family:var(--mono);color:var(--mut-d);font-size:.9rem}
+.area-row .area{font-weight:780;font-stretch:112%;font-size:clamp(3rem,5vw,4.2rem);margin-left:auto;line-height:1;font-variant-numeric:tabular-nums}
+.area-row .area small{font-size:1.15rem;color:var(--edge);font-weight:600}
+.msg-label{font-family:var(--mono);font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--edge);display:block;margin:18px 0 10px}
+#msg{width:100%;border:1px solid var(--line-d);background:rgba(233,235,227,.05);color:var(--paper);padding:16px;font-family:var(--mono);font-size:.84rem;line-height:1.75;min-height:238px;resize:vertical;border-radius:0}
+#msg:focus{outline:1.5px solid var(--edge);outline-offset:1px}
+.copy-row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.btn-copy{border:1px solid rgba(233,235,227,.4);color:var(--paper)}
+.btn-copy:hover{border-color:var(--edge);color:var(--edge)}
+#copied{font-weight:700;color:var(--edge);opacity:0;transition:opacity .25s;font-size:.92rem}
+#copied.on{opacity:1}
+.ficha .hint{color:var(--mut-d)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(64px,8vw,110px);border-top:1.5px solid var(--ink);padding-top:34px}
+.step .n{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;color:var(--glass)}
+.step h3{margin:14px 0 10px;font-size:1.35rem;font-weight:720;font-stretch:106%;line-height:1.12}
+.step p{margin:0;color:var(--mut-l);font-weight:380;font-size:.97rem}
+@media(max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.steps{grid-template-columns:1fr}}
+
+/* ===== tipos de vidro: tabela técnica ===== */
+.vidros-grid{display:grid;grid-template-columns:.62fr 1.38fr;gap:clamp(36px,6vw,110px);align-items:start}
+.vidros-head{position:sticky;top:110px}
+.vidros-head p{color:var(--mut-d);font-weight:380;max-width:22rem;margin:24px 0 0}
+.tipo{border-top:1px solid var(--line-d);padding:clamp(34px,4vw,52px) 0}
+.tipo:last-child{border-bottom:1px solid var(--line-d)}
+.tipo h3{margin:0 0 16px;font-size:clamp(2rem,3.6vw,3.2rem);font-weight:740;font-stretch:108%;text-transform:uppercase;line-height:1}
+.tipo h3 .n{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--edge);vertical-align:super;margin-right:14px;font-weight:500}
+.tipo>p{margin:0 0 28px;color:var(--mut-d);font-weight:380;font-size:1.04rem;max-width:42rem}
+.spec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4vw,64px)}
+.spec li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-top:1px solid var(--line-d);font-size:.96rem;color:#d8dcd0}
+.spec b{font-family:var(--mono);font-weight:500;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--edge);padding-top:4px;white-space:nowrap}
+.spec span{text-align:right}
+@media(max-width:980px){.vidros-grid{grid-template-columns:1fr}.vidros-head{position:static}}
+@media(max-width:640px){.spec{grid-template-columns:1fr}}
+
+/* ===== projetos: editorial assimétrico ===== */
+.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,3vw,44px)}
+.proj{margin:0}
+figure picture{display:block}
+.serv-body figure{position:relative}
+.serv-body figure picture,.proj .ph picture{position:absolute;inset:0}
+.proj .ph{position:relative}
+.proj .ph{overflow:hidden}
+.proj img{width:100%;height:100%;object-fit:cover;transform:scale(1.13);will-change:transform}
+.proj figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:16px;border-top:1.5px solid var(--ink);margin-top:16px;flex-wrap:wrap}
+.proj figcaption b{font-size:1.3rem;font-weight:720;font-stretch:106%}
+.proj figcaption i{font-style:normal;font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--glass)}
+.proj:nth-child(1){grid-column:1/9}.proj:nth-child(1) .ph{aspect-ratio:16/10}
+.proj:nth-child(2){grid-column:9/13;margin-top:clamp(60px,9vw,150px)}.proj:nth-child(2) .ph{aspect-ratio:3/4}
+.proj:nth-child(3){grid-column:2/7;margin-top:clamp(20px,4vw,60px)}.proj:nth-child(3) .ph{aspect-ratio:4/5}
+.proj:nth-child(4){grid-column:7/13;margin-top:clamp(70px,10vw,170px)}.proj:nth-child(4) .ph{aspect-ratio:16/11}
+@media(max-width:820px){.proj{grid-column:1/13!important;margin-top:0!important}.proj .ph{aspect-ratio:16/11!important}}
+
+/* ===== área + dúvidas ===== */
+.duo{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(44px,7vw,120px);align-items:start}
+@media(max-width:980px){.duo{grid-template-columns:1fr}}
+.bairros{font-size:clamp(1.5rem,2.9vw,2.3rem);font-weight:640;font-stretch:104%;line-height:1.32;margin:34px 0 26px;letter-spacing:-.005em}
+.bairros .regiao{color:var(--glass)}
+.bairros .sep{color:rgba(13,18,15,.3);font-weight:300}
+.area-note{color:var(--mut-l);font-weight:380;max-width:30rem}
+.area-note b{color:var(--ink)}
+details{border-bottom:1px solid var(--line-l)}
+details:first-of-type{border-top:1.5px solid var(--ink)}
+summary{cursor:pointer;font-size:1.28rem;font-weight:680;font-stretch:104%;line-height:1.3;padding:26px 56px 26px 2px;list-style:none;position:relative;min-height:56px;transition:color .3s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--glass)}
+summary::after{content:"+";position:absolute;right:8px;top:22px;font-size:1.8rem;font-weight:300;color:var(--glass);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 2px 28px;color:var(--mut-l);font-weight:380;max-width:42rem}
+details p b{color:var(--ink);font-weight:700}
+
+/* ===== final com vídeo ===== */
+.final{overflow:hidden;isolation:isolate;min-height:96svh;display:flex;align-items:center;background:#000}
+.final-media{position:absolute;inset:0;z-index:-2;background:#0a0f0c url("a-02c96f8088.jpg") center/cover no-repeat}
+.final-media video{width:100%;height:100%;object-fit:cover}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,8,6,.82) 0%,rgba(5,8,6,.35) 60%,rgba(5,8,6,.15)),linear-gradient(0deg,rgba(5,8,6,.85),transparent 45%)}
+.final h2{font-size:clamp(3rem,8.4vw,8rem)}
+.final h2 .outline{color:transparent;-webkit-text-stroke:2px var(--paper)}
+.final p{color:#d8dcd0;font-weight:380;max-width:36rem;margin:30px 0 38px;font-size:1.12rem}
+.final-ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+/* rodapé */
+footer{background:var(--ink);border-top:1px solid var(--line-d);padding:clamp(64px,8vw,100px) 0 0;overflow:hidden}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(36px,6vw,90px);padding-bottom:clamp(56px,7vw,90px)}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr}}
+footer h4{font-family:var(--mono);font-weight:500;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--edge);margin:0 0 20px}
+footer p,footer li{color:var(--mut-d);font-weight:380;font-size:.97rem}
+footer ul{margin:0;padding:0;list-style:none}
+footer li{padding:5px 0}
+footer a{text-decoration:none;transition:color .25s}
+footer a:hover{color:var(--edge)}
+.foot-brand p{max-width:26rem;margin-top:24px}
+.foot-base{border-top:1px solid var(--line-d);padding:24px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut-d)}
+.foot-word{font-weight:820;font-stretch:122%;font-size:clamp(6rem,19.5vw,19rem);line-height:.78;letter-spacing:.02em;text-align:center;color:var(--paper);transform:translateY(.16em);user-select:none;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.foot-word span{color:transparent;-webkit-text-stroke:1.5px rgba(233,235,227,.5)}
+
+/* celular: fluidez acima de efeito — nada ligado à rolagem, nada de
+   blend/blur/text-stroke/gradiente repetido competindo com o vídeo */
+@media(max-width:820px){
+  html{scroll-behavior:auto}
+  .bar,.grain,.progress{display:none!important}
+  header.nav{mix-blend-mode:normal;transition:none}
+  header.nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(13,18,15,.97);box-shadow:none}
+  .nav-in{transition:none}
+  .btn{transition:background .25s,color .25s,border-color .25s}
+  .btn-line{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,8,6,.45)}
+  .hero-bar{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-media{background-image:url("a-313505bf70.webp")}
+  .final-media{background-image:url("a-7816855a53.webp")}
+  /* nenhum vídeo no celular: nem carrega, nem decodifica (os elementos
+     são removidos do DOM pelo script). A abertura é um "filme sem
+     vídeo": as 4 fotos do filme em retrato leve, crossfade lento e
+     zoom lento em cada uma — só opacity/transform (compositor),
+     pausado fora da tela. Fechamento é foto estática. */
+  .hero-media video,.final-media video{display:none}
+  .hero-slides{display:block;position:absolute;inset:0;z-index:-2;overflow:hidden}
+  .hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+  .hero.playing .hero-slides img{animation:heroSlide 24s linear infinite;will-change:opacity,transform}
+  .hero.playing .hero-slides img:nth-child(2){animation-delay:6s}
+  .hero.playing .hero-slides img:nth-child(3){animation-delay:12s}
+  .hero.playing .hero-slides img:nth-child(4){animation-delay:18s}
+  .hero.slides-paused .hero-slides img{animation-play-state:paused}
+  /* cada foto: entra em 1s sobre a anterior (que segue opaca embaixo),
+     fica 5s com zoom lento, sai por baixo da próxima */
+  @keyframes heroSlide{
+    0%{opacity:0;z-index:2;transform:scale(1.02)}
+    4.2%{opacity:1}
+    25%{opacity:1;z-index:2}
+    25.1%{z-index:1}
+    29.2%{opacity:0;transform:scale(1.09)}
+    100%{opacity:0;z-index:1;transform:scale(1.09)}
+  }
+  .hero::before{background:linear-gradient(0deg,rgba(5,8,6,.92) 0%,rgba(5,8,6,.3) 42%,rgba(5,8,6,.18) 100%)}
+  .final::before{background:linear-gradient(0deg,rgba(5,8,6,.88) 0%,rgba(5,8,6,.35) 70%)}
+  h1 .outline,.final h2 .outline{color:rgba(233,235,227,.55);-webkit-text-stroke:0}
+  .foot-word span{color:rgba(233,235,227,.45);-webkit-text-stroke:0}
+  .mask>span{transform:none;transition:none}
+  .js .rv{transform:none;transition:opacity .45s ease}
+  .rec{animation:none}
+  .serv-panel{transition:none}
+  .serv-body figure img{transform:none;transition:none}
+  .serv-head .ttl,.serv-head .plus{transition:none}
+  .blueprint{background:var(--paper)}
+  .diagram{background:none}
+  .glass-rect{transition:none}
+  .proj img{will-change:auto;transform:none}
+  summary::after{transition:none}
+  .wa-float{box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+  .ficha{box-shadow:none}
+  .csel-list{box-shadow:0 16px 32px -14px rgba(13,18,15,.4)}
+}
+@media(hover:none){
+  .serv-head:hover .ttl{transform:none}
+  .btn:hover,.wa-float:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#servicos">Ir para os serviços</a>
+<div class="bar top" aria-hidden="true"></div><div class="bar bot" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa-icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path fill="currentColor" d="M9.2 8.1c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.4 1.9 2.5 2.5l.6-.5c.2-.1.4-.2.6-.1l1.9.8c.5.2.5.4.5.6v.6c0 .3 0 .6-.5.8-.6.3-1.4.4-2.3.1-2.9-.9-5.4-3.4-6.3-6.3-.3-.9-.2-1.7.1-2.3z"/></symbol></svg>
+
+<header class="nav"><div class="wrap nav-in">
+  <a class="logo" href="#topo" aria-label="VITRA Vidraçaria — início">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9 8 L17 26 L25 8" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M17 26 L25 8 L21 8 L17 17 Z" fill="#fff" opacity=".55"/></svg>
+    <span><span class="word">VITRA</span><small>Vidraçaria · Campinas</small></span>
+  </a>
+  <nav class="links" aria-label="Navegação principal">
+    <a href="#servicos">Serviços</a>
+    <a href="#vidros">Tipos de vidro</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a class="nav-cta" data-wa-generic target="_blank" rel="noopener" href="https://api.whatsapp.com/send"><svg class="wa-ico" aria-hidden="true"><use href="#wa-icon"/></svg>Orçamento</a>
+  </nav>
+</div></header>
+
+<main id="topo">
+
+<!-- ABERTURA · VÍDEO -->
+<div class="hero" id="hero">
+  <div class="hero-media">
+    <video id="hero-video" muted autoplay loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" aria-hidden="true" tabindex="-1"></video>
+  </div>
+  <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
+  <div class="hero-meta"><div class="wrap">
+    <span class="mono"><span class="rec" aria-hidden="true"></span>Box · Espelho · Sacada · Divisória</span>
+    <span class="mono coords">22.9056° S — 47.0608° O · Campinas/SP</span>
+  </div></div>
+  <div class="wrap hero-in">
+    <div class="hero-grid">
+      <h1 id="hero-title">
+        <span class="mask"><span>Vidro sob</span></span>
+        <span class="mask"><span class="outline">medida em</span></span>
+        <span class="mask"><span>Campinas<span class="edge">.</span></span></span>
+      </h1>
+      <div class="hero-side rv d2">
+        <p>Medimos, cortamos e instalamos vidro para casas, apartamentos e empresas. Para orçar, envie <b>foto do local, medidas e bairro</b> — o pedido chega pronto para a nossa equipe, sem interrogatório.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa" data-wa-generic target="_blank" rel="noopener" href="https://api.whatsapp.com/send"><svg class="wa-ico" aria-hidden="true"><use href="#wa-icon"/></svg>Pedir orçamento no WhatsApp</a>
+          <a class="btn btn-line" href="#orcamento">Montar pedido com medidas ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bar"><div class="wrap hero-bar-in">
+    <nav class="hero-index" aria-label="Serviços">
+      <a href="#servicos"><i>01</i>Box</a>
+      <a href="#servicos"><i>02</i>Espelho</a>
+      <a href="#servicos"><i>03</i>Sacada</a>
+      <a href="#servicos"><i>04</i>Porta e divisória</a>
+      <a href="#servicos"><i>05</i>Manutenção</a>
+    </nav>
+  </div></div>
+</div>
+
+<!-- MANIFESTO + DORES -->
+<section class="light"><div class="wrap">
+  <div class="mani-grid">
+    <p class="mani-label rv">O que fazemos</p>
+    <p class="scrub" id="scrub">Vidro não é só acabamento. É ele que decide quanta <span class="acc">luz</span> entra, quanto barulho fica fora e como o ambiente se sente todos os dias. Por isso medimos, cortamos e instalamos peça por peça — no tamanho exato do seu vão.</p>
+  </div>
+  <div class="dores">
+    <div class="dor rv">
+      <h3><span class="n">TRAVA 01</span>“Não sei o que mandar”</h3>
+      <p>Foto do local, largura, altura e bairro já bastam para começar. Nosso montador de pedidos organiza isso para você — <b>sem dias de conversa até sair um número</b>.</p>
+    </div>
+    <div class="dor rv">
+      <h3><span class="n">TRAVA 02</span>“Qual vidro eu peço?”</h3>
+      <p>Temperado, laminado, fumê, espelho bronze… Cada tipo tem uma ficha simples aqui no site: <b>onde entra e o que confirmar</b>, sem termo técnico solto.</p>
+    </div>
+    <div class="dor rv">
+      <h3><span class="n">TRAVA 03</span>“Atende meu bairro?”</h3>
+      <p>Atendemos Campinas e região. A área completa está mais abaixo — você confirma em segundos, <b>antes</b> de mandar mensagem.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- SERVIÇOS · ÍNDICE -->
+<section class="dark-sec" id="servicos"><div class="wrap">
+  <div class="sec-top rv">
+    <h2>Serviços</h2>
+    <p class="sec-note">Organizados pelo problema que você tem, não pelo catálogo. Abra um item para ver o que enviar e já pedir o orçamento daquele serviço.</p>
+  </div>
+
+  <div class="serv-list" id="serv-list">
+    <article class="serv open">
+      <button class="serv-head" type="button" aria-expanded="true" data-img="a-00da91e655.jpg">
+        <span class="idx">/ 01</span><span class="ttl">Box de banheiro</span>
+        <span class="tag">Banheiro molhado todo dia</span><span class="plus" aria-hidden="true"></span>
+      </button>
+      <div class="serv-panel"><div class="serv-panel-in"><div class="serv-body">
+        <figure><picture><source media="(max-width:820px)" srcset="a-d59a599ed4.jpg"><img src="a-00da91e655.jpg" srcset="a-d59a599ed4.jpg 720w, a-00da91e655.jpg 1000w" sizes="(max-width:980px) 92vw, 44vw" width="1000" height="1000" alt="Box de banheiro em vidro temperado sob medida" loading="lazy" decoding="async"></picture></figure>
+        <div class="serv-txt">
+          <p>De correr, de abrir ou fixo: o tipo certo depende do vão e de onde a porta pode girar sem bater em nada. A foto do seu banheiro mostra isso melhor do que qualquer descrição — e a ferragem entra na cor que combina com o ambiente.</p>
+          <div class="send-box"><b>Para orçar, envie</b>Foto do vão do chuveiro + largura e altura + seu bairro.</div>
+          <div class="serv-actions">
+            <a class="btn btn-wa btn-sm" data-wa-servico="Box de banheiro" target="_blank" rel="noopener" href="https://api.whatsapp.com/send"><svg class="wa-ico" aria-hidden="true"><use href="#wa-icon"/></svg>Orçamento de box no WhatsApp</a>
+            <button class="serv-link" type="button" data-servico="Box de banheiro">Montar pedido com medidas →</button>
+          </div>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="serv">
+      <button class="serv-head" type="button" aria-expanded="false" data-img="a-135fae442f.jpg">
+        <span class="idx">/ 02</span><span class="ttl">Espelhos</span>
+        <span class="tag">Parede vazia, ambiente pequeno</span><span class="plus" aria-hidden="true"></span>
+      </button>
+      <div class="serv-panel"><div class="serv-panel-in"><div class="serv-body">
+        <figure><picture><source media="(max-width:820px)" srcset="a-93100f58dc.jpg"><img src="a-135fae442f.jpg" srcset="a-93100f58dc.jpg 597w, a-135fae442f.jpg 896w" sizes="(max-width:980px) 92vw, 44vw" width="896" height="1200" alt="Espelho grande sob medida sobre bancada de banheiro" loading="lazy" decoding="async"></picture></figure>
+        <div class="serv-txt">
+          <p>Espelho de parede inteira, sobre a bancada ou com recorte para tomada e luminária. A borda lapidada é discreta e moderna; o bisotê emoldura a peça. Comum, bronze ou fumê — você escolhe o tom, nós cortamos no tamanho exato da parede.</p>
+          <div class="send-box"><b>Para orçar, envie</b>Foto da parede + largura e altura desejadas + bairro. Se tiver tomada no caminho, mostre na foto.</div>
+          <div class="serv-actions">
+            <a class="btn btn-wa btn-sm" data-wa-servico="Espelho sob medida" target="_blank" rel="noopener" href="https://api.whatsapp.com/send"><svg class="wa-ico" aria-hidden="true"><use href="#wa-icon"/></svg>Orçamento de espelho no WhatsApp</a>
+            <button class="serv-link" type="button" data-servico="Espelho sob medida">Montar pedido com medidas →</button>
+          </div>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="serv">
+      <button class="serv-head" type="button" aria-expanded="false" data-img="a-c7337ed3ed.jpg">
+        <span class="idx">/ 03</span><span class="ttl">Sacada envidraçada</span>
+        <span class="tag">Chuva, vento e barulho na varanda</span><span class="plus" aria-hidden="true"></span>
+      </button>
+      <div class="serv-panel"><div class="serv-panel-in"><div class="serv-body">
+        <figure><picture><source media="(max-width:820px)" srcset="a-f7686b32fa.jpg"><img src="a-c7337ed3ed.jpg" srcset="a-f7686b32fa.jpg 720w, a-c7337ed3ed.jpg 1280w" sizes="(max-width:980px) 92vw, 44vw" width="1280" height="960" alt="Sacada de apartamento envidraçada com vista para árvores" loading="lazy" decoding="async"></picture></figure>
+        <div class="serv-txt">
+          <p>Fecha a sacada sem perder a vista e transforma a varanda em ambiente usável o ano inteiro: home office, cantinho de leitura, área gourmet protegida. Em condomínio, seguimos o padrão aprovado pela convenção.</p>
+          <div class="send-box"><b>Para orçar, envie</b>Foto da sacada por dentro + largura total e altura + bairro e nome do condomínio, se tiver.</div>
+          <div class="serv-actions">
+            <a class="btn btn-wa btn-sm" data-wa-servico="Envidraçamento de sacada" target="_blank" rel="noopener" href="https://api.whatsapp.com/send"><svg class="wa-ico" aria-hidden="true"><use href="#wa-icon"/></svg>Orçamento de sacada no WhatsApp</a>
+            <button class="serv-link" type="button" data-servico="Envidraçamento de sacada">Montar pedido com medidas →</button>
+          </div>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="serv">
+      <button class="serv-head" type="button" aria-expanded="false" data-img="a-53fe740625.jpg">
+        <span class="idx">/ 04</span><span class="ttl">Portas e divisórias</span>
+        <span class="tag">Separar sem escurecer</span><span class="plus" aria-hidden="true"></span>
+      </button>
+      <div class="serv-panel"><div class="serv-panel-in"><div class="serv-body">
+        <figure><picture><source media="(max-width:820px)" srcset="a-a0ee0e7bfe.jpg"><img src="a-53fe740625.jpg" srcset="a-a0ee0e7bfe.jpg 720w, a-53fe740625.jpg 1536w" sizes="(max-width:980px) 92vw, 44vw" width="1536" height="1024" alt="Divisória de vidro com perfil preto separando escritório" loading="lazy" decoding="async"></picture></figure>
+        <div class="serv-txt">
+          <p>Home office, cozinha, loja ou escritório: o vidro separa o ambiente e mantém a luz passando. De correr economiza espaço; de abrir veda melhor o som. Perfil preto, cromado ou bronze para fechar o conjunto.</p>
+          <div class="send-box"><b>Para orçar, envie</b>Foto do vão + largura e altura + bairro. Diga se prefere porta de correr ou de abrir.</div>
+          <div class="serv-actions">
+            <a class="btn btn-wa btn-sm" data-wa-servico="Porta / divisória de vidro" target="_blank" rel="noopener" href="https://api.whatsapp.com/send"><svg class="wa-ico" aria-hidden="true"><use href="#wa-icon"/></svg>Orçamento de porta no WhatsApp</a>
+            <button class="serv-link" type="button" data-servico="Porta / divisória de vidro">Montar pedido com medidas →</button>
+          </div>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="serv">
+      <button class="serv-head" type="button" aria-expanded="false" data-img="a-a459026075.jpg">
+        <span class="idx">/ 05</span><span class="ttl">Manutenção e troca</span>
+        <span class="tag">Quebrou, trincou ou soltou</span><span class="plus" aria-hidden="true"></span>
+      </button>
+      <div class="serv-panel"><div class="serv-panel-in"><div class="serv-body">
+        <figure><picture><source media="(max-width:820px)" srcset="a-507243e8a1.jpg"><img src="a-a459026075.jpg" srcset="a-507243e8a1.jpg 640w, a-a459026075.jpg 800w" sizes="(max-width:980px) 92vw, 44vw" width="800" height="800" alt="Porta divisória de vidro com esquadria preta" loading="lazy" decoding="async"></picture></figure>
+        <div class="serv-txt">
+          <p>Vidro trincado, roldana travando, borracha ressecada, espelho manchado. Nem tudo é troca completa: a foto do problema ajuda nossa equipe a dizer se é reparo ou substituição — e você não paga por serviço que não precisa.</p>
+          <div class="send-box"><b>Para orçar, envie</b>Foto de perto do problema + foto do conjunto + medidas aproximadas + bairro.</div>
+          <div class="serv-actions">
+            <a class="btn btn-wa btn-sm" data-wa-servico="Manutenção / troca de vidro" target="_blank" rel="noopener" href="https://api.whatsapp.com/send"><svg class="wa-ico" aria-hidden="true"><use href="#wa-icon"/></svg>Orçamento de manutenção no WhatsApp</a>
+            <button class="serv-link" type="button" data-servico="Manutenção / troca de vidro">Montar pedido com medidas →</button>
+          </div>
+        </div>
+      </div></div></div>
+    </article>
+  </div>
+</div></section>
+<div id="preview" aria-hidden="true"><img alt=""></div>
+
+<!-- ORÇAMENTO -->
+<section class="light blueprint" id="orcamento"><div class="wrap">
+  <div class="sec-top rv">
+    <h2>Monte o <span class="thin">pedido</span></h2>
+    <p class="sec-note">Informe serviço e medidas: calculamos a área em m² e montamos a mensagem completa. Um box de 1,20 × 1,90 m tem 2,28 m² de vidro — o seu sai na ficha ao lado.</p>
+  </div>
+
+  <div class="sim-grid">
+    <form id="sim-form" class="rv" novalidate>
+      <div class="field">
+        <label for="f-servico">Tipo de serviço</label>
+        <select id="f-servico">
+          <option>Box de banheiro</option>
+          <option>Espelho sob medida</option>
+          <option>Envidraçamento de sacada</option>
+          <option>Porta / divisória de vidro</option>
+          <option>Manutenção / troca de vidro</option>
+          <option>Outro serviço em vidro</option>
+        </select>
+      </div>
+      <div class="dims">
+        <div class="field" style="margin:0">
+          <label for="f-largura">Largura (m)</label>
+          <input id="f-largura" inputmode="decimal" value="1,20" autocomplete="off">
+        </div>
+        <span class="x" aria-hidden="true">×</span>
+        <div class="field" style="margin:0">
+          <label for="f-altura">Altura (m)</label>
+          <input id="f-altura" inputmode="decimal" value="1,90" autocomplete="off">
+        </div>
+      </div>
+      <p class="hint">Exemplo já preenchido: box de 1,20 m × 1,90 m. Troque pelas suas medidas — pode usar vírgula.</p>
+      <div class="field" style="margin-top:28px">
+        <label for="f-vidro">Vidro / acabamento</label>
+        <select id="f-vidro">
+          <option>Não sei — quero orientação</option>
+          <option>Temperado incolor</option>
+          <option>Temperado fumê</option>
+          <option>Temperado verde</option>
+          <option>Laminado</option>
+          <option>Espelho comum</option>
+          <option>Espelho bronze</option>
+          <option>Espelho fumê</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-ferragem">Cor da ferragem / perfil</label>
+        <select id="f-ferragem">
+          <option>Não sei — quero orientação</option>
+          <option>Cromado</option>
+          <option>Preto</option>
+          <option>Branco</option>
+          <option>Bronze</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-bairro">Seu bairro</label>
+        <input id="f-bairro" placeholder="Ex.: Cambuí" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-obs">Observações (opcional)</label>
+        <textarea id="f-obs" placeholder="Ex.: é apartamento, tem tomada na parede, quero porta de correr…"></textarea>
+      </div>
+      <p class="err" id="sim-err" role="alert"></p>
+      <p class="sim-note">O valor final é fechado depois da medição no local, conforme tipo e espessura do vidro, ferragens, recortes e instalação. A área em m² já adianta o tamanho do serviço para a nossa equipe responder direto ao ponto.</p>
+    </form>
+
+    <div class="ficha rv d1" aria-live="polite">
+      <div class="ficha-head"><b>Ficha do pedido</b><span>VITRA · Campinas</span></div>
+      <div class="diagram"><div class="glass-rect" id="rect"></div></div>
+      <div class="dim-labels"><span id="dim-w">largura 1,20 m</span><span id="dim-h">altura 1,90 m</span></div>
+      <div class="area-row">
+        <span class="calc" id="calc">1,20 × 1,90</span>
+        <span class="area"><span id="area">2,28</span> <small>m²</small></span>
+      </div>
+      <label for="msg" class="msg-label">Mensagem pronta para o WhatsApp</label>
+      <textarea id="msg" readonly></textarea>
+      <div class="copy-row">
+        <a class="btn btn-wa" id="wa-send" target="_blank" rel="noopener" href="https://api.whatsapp.com/send"><svg class="wa-ico" aria-hidden="true"><use href="#wa-icon"/></svg>Enviar orçamento no WhatsApp</a>
+        <button class="btn btn-copy btn-sm" id="copy" type="button">Copiar mensagem</button>
+        <span id="copied">Copiado ✓ Agora é só colar e anexar a foto.</span>
+      </div>
+      <p class="hint" style="margin-top:16px">O WhatsApp abre com esta ficha já preenchida. Anexe a foto do local antes de enviar: com foto, medidas e bairro, nosso retorno já vem com os próximos passos.</p>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step rv"><span class="n">PASSO 1</span><h3>Foto + medidas</h3><p>Você monta o pedido aqui e toca em enviar: o WhatsApp abre com a ficha pronta. Anexe a foto do local e envie.</p></div>
+    <div class="step rv d1"><span class="n">PASSO 2</span><h3>Análise do pedido</h3><p>Avaliamos serviço, vidro e ferragem pelo que você enviou e respondemos com orçamento e próximos passos.</p></div>
+    <div class="step rv d2"><span class="n">PASSO 3</span><h3>Medição no local</h3><p>A medida do orçamento é referência. A medida final, que vai para o corte, conferimos no local, milímetro a milímetro.</p></div>
+    <div class="step rv"><span class="n">PASSO 4</span><h3>Instalação e acabamento</h3><p>Com o vidro cortado na medida exata, agendamos a instalação e conferimos o acabamento com você.</p></div>
+  </div>
+</div></section>
+
+<!-- TIPOS DE VIDRO -->
+<section class="dark-sec" id="vidros"><div class="wrap vidros-grid">
+  <div class="vidros-head rv">
+    <h2>Qual vidro<br><span class="thin">entra onde</span></h2>
+    <p>Ficha rápida para você pedir sem medo de falar o nome errado. A escolha final é confirmada na medição, conforme o uso e o vão.</p>
+  </div>
+  <div>
+    <article class="tipo rv">
+      <h3><span class="n">T.01</span>Temperado</h3>
+      <p>Passa por tratamento térmico que o deixa bem mais resistente que o vidro comum. É o vidro de box, portas e divisórias — onde há uso diário, batida e contato com água. Depois de temperado, não pode ser cortado: por isso conferimos a medida final antes da produção.</p>
+      <ul class="spec">
+        <li><b>Onde entra</b><span>Box, portas, divisórias, sacadas</span></li>
+        <li><b>Acabamentos</b><span>Incolor, fumê, verde, jateado</span></li>
+        <li><b>Confirmar</b><span>Espessura e cor da ferragem</span></li>
+        <li><b>Atenção</b><span>Medida exata antes do corte</span></li>
+      </ul>
+    </article>
+    <article class="tipo rv">
+      <h3><span class="n">T.02</span>Laminado</h3>
+      <p>Duas lâminas de vidro unidas por uma película interna. Se quebrar, os fragmentos tendem a ficar presos na película em vez de se espalhar. É a nossa indicação onde a segurança em caso de quebra é a prioridade do projeto.</p>
+      <ul class="spec">
+        <li><b>Onde entra</b><span>Coberturas, guarda-corpos, fachadas</span></li>
+        <li><b>Acabamentos</b><span>Incolor e opções de cor</span></li>
+        <li><b>Confirmar</b><span>Uso e posição da peça</span></li>
+        <li><b>Atenção</b><span>Indicação conforme o projeto</span></li>
+      </ul>
+    </article>
+    <article class="tipo rv">
+      <h3><span class="n">T.03</span>Espelho</h3>
+      <p>Cortado no tamanho da parede, com borda lapidada (reta e polida) ou bisotê (chanfro decorativo que emoldura a peça). Aceita recorte para tomada, luminária e furação. Em banheiro, o cuidado é com a umidade nas bordas ao longo do tempo.</p>
+      <ul class="spec">
+        <li><b>Onde entra</b><span>Banheiros, salas, closets, academias</span></li>
+        <li><b>Acabamentos</b><span>Comum, bronze, fumê</span></li>
+        <li><b>Confirmar</b><span>Borda, recortes e fixação</span></li>
+        <li><b>Atenção</b><span>Umidade e ventilação do ambiente</span></li>
+      </ul>
+    </article>
+    <article class="tipo rv">
+      <h3><span class="n">T.04</span>Envidraçamento</h3>
+      <p>Painéis de vidro que correm e se recolhem, fechando a varanda sem bloquear a vista. Reduz entrada de chuva e vento e ajuda no barulho. Em condomínio, o padrão costuma ser definido pela convenção — perfil e abertura seguem o aprovado.</p>
+      <ul class="spec">
+        <li><b>Onde entra</b><span>Sacadas e varandas de apartamento</span></li>
+        <li><b>Acabamentos</b><span>Perfil na cor do padrão do prédio</span></li>
+        <li><b>Confirmar</b><span>Regra do condomínio antes</span></li>
+        <li><b>Atenção</b><span>Foto por dentro + largura total</span></li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<!-- PROJETOS -->
+<section class="light" id="projetos"><div class="wrap">
+  <div class="sec-top rv">
+    <h2>Vidro bem<br><span class="thin">instalado</span></h2>
+    <p class="sec-note">Combinações de vidro e ferragem que mais saem da nossa oficina — do box incolor ao perfil preto que virou assinatura dos escritórios.</p>
+  </div>
+  <div class="proj-grid">
+    <figure class="proj rv"><div class="ph"><picture><source media="(max-width:820px)" srcset="a-ab937a176e.jpg"><img data-plx src="a-5403ae8d8d.jpg" srcset="a-ab937a176e.jpg 720w, a-5403ae8d8d.jpg 1536w" sizes="(max-width:820px) 92vw, 60vw" width="1536" height="1024" alt="Sacada de apartamento envidraçada vista de fora" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b>Sacada envidraçada</b><i>Painéis retráteis</i></figcaption></figure>
+    <figure class="proj rv d1"><div class="ph"><picture><source media="(max-width:820px)" srcset="a-f318da65e3.jpg"><img data-plx src="a-7c1282c13b.jpg" srcset="a-f318da65e3.jpg 449w, a-7c1282c13b.jpg 736w" sizes="(max-width:820px) 92vw, 60vw" width="736" height="1312" alt="Espelho sob medida com iluminação sobre bancada" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b>Espelho com luz</b><i>Borda lapidada</i></figcaption></figure>
+    <figure class="proj rv"><div class="ph"><picture><source media="(max-width:820px)" srcset="a-d59a599ed4.jpg"><img data-plx src="a-00da91e655.jpg" srcset="a-d59a599ed4.jpg 720w, a-00da91e655.jpg 1000w" sizes="(max-width:820px) 92vw, 60vw" width="1000" height="1000" alt="Box de vidro temperado incolor em banheiro" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b>Box temperado incolor</b><i>Ferragem cromada</i></figcaption></figure>
+    <figure class="proj rv d1"><div class="ph"><picture><source media="(max-width:820px)" srcset="a-a0ee0e7bfe.jpg"><img data-plx src="a-53fe740625.jpg" srcset="a-a0ee0e7bfe.jpg 720w, a-53fe740625.jpg 1536w" sizes="(max-width:820px) 92vw, 60vw" width="1536" height="1024" alt="Divisória de vidro com perfil preto em escritório" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b>Divisória de escritório</b><i>Perfil preto</i></figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ÁREA + DÚVIDAS -->
+<section class="light2" id="duvidas"><div class="wrap duo">
+  <div class="rv">
+    <h2>Campinas<br><span class="thin">e região</span></h2>
+    <p class="bairros">Cambuí <span class="sep">/</span> Taquaral <span class="sep">/</span> Barão Geraldo <span class="sep">/</span> Sousas <span class="sep">/</span> Jardim Chapadão <span class="sep">/</span> Castelo <span class="sep">/</span> Nova Campinas <span class="sep">/</span> Guanabara <span class="sep">/</span> Centro <span class="sep">/</span> Parque Prado <span class="sep">/</span> Swiss Park <span class="sep">/</span> Alphaville Campinas <span class="sep">/</span> <span class="regiao">Valinhos</span> <span class="sep">/</span> <span class="regiao">Vinhedo</span> <span class="sep">/</span> <span class="regiao">Indaiatuba</span> <span class="sep">/</span> <span class="regiao">Hortolândia</span> <span class="sep">/</span> <span class="regiao">Sumaré</span> <span class="sep">/</span> <span class="regiao">Paulínia</span></p>
+    <p class="area-note">Em verde, as cidades da região metropolitana que também atendemos. Não achou seu bairro? Monte o pedido mesmo assim e conte onde é — <b>seu bairro entra no pedido</b> para já calcularmos deslocamento e agenda.</p>
+  </div>
+  <div class="rv d1">
+    <div class="sec-top" style="margin-bottom:34px"><h2>Antes<br><span class="thin">de pedir</span></h2></div>
+    <details open><summary>Precisa medir no local ou a minha medida basta?</summary><p>A sua medida basta para <b>começar o orçamento</b>. Mas vidro sob medida não aceita erro: antes do corte, conferimos a medida final no local. Por isso o pedido pelo site pede largura e altura aproximadas — sem compromisso de precisão milimétrica.</p></details>
+    <details><summary>Meu condomínio permite envidraçar a sacada?</summary><p>Depende da convenção e do padrão aprovado pelo condomínio — muitos já têm padrão definido de cor de perfil e tipo de abertura. <b>Confirme com a administração antes</b> e, se tiver o padrão aprovado, envie junto com a foto da sacada que seguimos exatamente ele.</p></details>
+    <details><summary>Qual vidro devo pedir para box?</summary><p>Box trabalha com <b>vidro temperado</b>, feito para esse uso. Incolor, fumê ou verde é escolha de visual e privacidade. Se não souber, escolha “quero orientação” no pedido — a foto do banheiro ajuda a indicar.</p></details>
+    <details><summary>Como peço orçamento sem perder tempo?</summary><p>Monte o pedido no formulário acima: serviço, medidas e bairro. Toque em <b>“Enviar orçamento no WhatsApp”</b>, anexe a foto do local e envie. É tudo o que precisamos para responder sem ficar pedindo informação aos poucos.</p></details>
+    <details><summary>Vocês atendem quais bairros?</summary><p>Toda Campinas — do Cambuí a Barão Geraldo, do Swiss Park ao Taquaral — e também Valinhos, Vinhedo, Indaiatuba, Hortolândia, Sumaré e Paulínia. Se o seu bairro não está na lista, <b>monte o pedido e conte onde é</b>.</p></details>
+    <details><summary>Dá para saber o preço só pelas medidas?</summary><p>A área em m² dimensiona o serviço, mas o valor final depende também de <b>tipo e espessura do vidro, ferragens, recortes e instalação</b>. Por isso o pedido monta a ficha completa: com ela, nosso orçamento volta fechado e sem surpresa depois.</p></details>
+  </div>
+</div></section>
+
+<!-- FECHAMENTO · VÍDEO -->
+<section class="final" id="final">
+  <div class="final-media">
+    <video id="final-video" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" aria-hidden="true" tabindex="-1"></video>
+  </div>
+  <div class="wrap">
+    <p class="mono rv" style="color:var(--edge);margin:0 0 26px">Foto + medidas + bairro</p>
+    <h2 class="rv d1">Vamos<br><span class="outline">medir?</span></h2>
+    <p class="rv d2">Box, espelho, sacada ou divisória: chame no WhatsApp com foto e medidas e receba nosso retorno direto ao ponto. Atendemos Campinas e região.</p>
+    <div class="final-ctas rv d2">
+      <a class="btn btn-wa" data-wa-generic target="_blank" rel="noopener" href="https://api.whatsapp.com/send"><svg class="wa-ico" aria-hidden="true"><use href="#wa-icon"/></svg>Pedir orçamento no WhatsApp</a>
+      <a class="btn btn-line" href="#orcamento">Montar pedido com medidas ↑</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="#topo" aria-label="VITRA Vidraçaria — voltar ao topo">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" fill="none" stroke="#a8d8bc" stroke-width="1.6"/><path d="M9 8 L17 26 L25 8" fill="none" stroke="#e9ebe3" stroke-width="2.6"/><path d="M17 26 L25 8 L21 8 L17 17 Z" fill="#a8d8bc" opacity=".55"/></svg>
+        <span><span class="word">VITRA</span><small>Vidraçaria · Campinas</small></span>
+      </a>
+      <p>Vidro sob medida para casas, apartamentos e empresas em Campinas e região: box, espelhos, sacadas, portas e divisórias.</p>
+    </div>
+    <div>
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#servicos">Box de banheiro</a></li>
+        <li><a href="#servicos">Espelhos sob medida</a></li>
+        <li><a href="#servicos">Envidraçamento de sacada</a></li>
+        <li><a href="#servicos">Portas e divisórias</a></li>
+        <li><a href="#servicos">Manutenção e troca de vidro</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Orçamento</h4>
+      <ul>
+        <li><a data-wa-generic target="_blank" rel="noopener" href="https://api.whatsapp.com/send">Pedir orçamento no WhatsApp</a></li>
+        <li><a href="#orcamento">Montar pedido com medidas</a></li>
+        <li><a href="#vidros">Tipos de vidro</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#duvidas">Dúvidas frequentes</a></li>
+        <li>Campinas · SP e região</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-base"><span>VITRA · Vidraçaria em Campinas</span><span>Box — Espelho — Sacada — Divisória</span></div>
+  <div class="foot-word" aria-hidden="true">VIT<span>RA</span></div>
+</div></footer>
+
+<a class="wa-float" data-wa-generic target="_blank" rel="noopener" href="https://api.whatsapp.com/send" aria-label="Pedir orçamento no WhatsApp"><svg class="wa-ico" aria-hidden="true"><use href="#wa-icon"/></svg><span>Orçamento no WhatsApp</span></a>
+
+<script>
+// ===== WhatsApp: configuração única =====
+// Para virar conversa direta com a vidraçaria, informe aqui o número real
+// com DDI + DDD, só dígitos, entre as aspas abaixo. Todos os botões do site
+// passam a apontar para esse número. Enquanto estiver vazio, os botões abrem
+// o WhatsApp com a mensagem pré-preenchida, sem destinatário.
+var WHATSAPP_NUMBER = "";
+function waLink(texto){
+  var numero = WHATSAPP_NUMBER.replace(/\D/g,"");
+  var base = numero ? "https://wa.me/"+numero : "https://api.whatsapp.com/send";
+  return base+"?text="+encodeURIComponent(texto);
+}
+var WA_MSG_GERAL = "Olá, VITRA! Quero pedir um orçamento. Vou enviar foto do local, medidas e meu bairro por aqui.";
+document.querySelectorAll("[data-wa-generic]").forEach(function(a){ a.href = waLink(WA_MSG_GERAL); });
+document.querySelectorAll("[data-wa-servico]").forEach(function(a){
+  a.href = waLink("Olá, VITRA! Quero pedir um orçamento de "+a.dataset.waServico.toLowerCase()+". Vou anexar a foto do local e passar as medidas e meu bairro.");
+});
+
+var reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var telaCelular = window.matchMedia("(max-width: 820px)");
+var conexao = navigator.connection || {};
+var economizaDados = !!conexao.saveData || /(^|-)2g$/.test(conexao.effectiveType || "");
+
+// ===== filme de fundo (desktop) / "filme sem vídeo" (celular) =====
+// No celular nenhum vídeo carrega nem decodifica: os elementos <video>
+// são removidos do DOM antes de qualquer fonte ser atribuída. A abertura
+// vira slideshow cinematográfico das 4 fotos do filme (box, espelho,
+// sacada, divisória) em retrato WebP leve: crossfade lento + zoom lento
+// em cada uma, só opacity/transform, pausado fora da tela. A primeira
+// foto é o fundo imediato (preload); as demais só carregam depois da
+// abertura, sem competir com ela — o slideshow só começa com as 4
+// prontas. Movimento reduzido, economia de dados ou 2g: só a primeira
+// foto, estática. Fechamento: foto estática. No desktop, o filme cheio
+// (1280×720) na abertura e no fechamento; o do fechamento só carrega
+// quando a pessoa chega perto e cada um pausa fora da tela: nunca dois
+// decodificando juntos.
+(function(){
+  var hero = document.getElementById("hero");
+  var videos = [document.getElementById("hero-video"),
+                document.getElementById("final-video")].filter(Boolean);
+  function ligaSlideshow(){
+    if(!hero || reduzMovimento || economizaDados || hero.dataset.slides) return;
+    hero.dataset.slides = "1";
+    var caixa = document.getElementById("hero-slides");
+    if(!caixa) return;
+    function monta(){
+      var fontes = ["a-313505bf70.webp","a-48c0e35cdb.webp",
+                    "a-9941a35798.webp","a-7816855a53.webp"];
+      var imgs = fontes.map(function(src){
+        var img = new Image();
+        img.alt = "";
+        img.decoding = "async";
+        img.src = src;
+        return img;
+      });
+      var prontas = imgs.map(function(img){
+        return img.decode ? img.decode().catch(function(){}) : Promise.resolve();
+      });
+      Promise.all(prontas).then(function(){
+        imgs.forEach(function(img){ caixa.appendChild(img); });
+        // força o layout antes de ligar a animação: todas partem juntas
+        void caixa.offsetWidth;
+        hero.classList.add("playing");
+        if("IntersectionObserver" in window){
+          new IntersectionObserver(function(entries){
+            hero.classList.toggle("slides-paused", !entries[0].isIntersecting);
+          }, {threshold:0}).observe(hero);
+        }
+      });
+    }
+    // depois da abertura: no idle do navegador, ou 1,2s após o load
+    function agenda(){
+      if("requestIdleCallback" in window) requestIdleCallback(monta, {timeout:2000});
+      else setTimeout(monta, 600);
+    }
+    if(document.readyState === "complete") setTimeout(agenda, 300);
+    else window.addEventListener("load", function(){ setTimeout(agenda, 300); });
+  }
+  if(telaCelular.matches){
+    videos.forEach(function(v){ v.remove(); });
+    ligaSlideshow();
+    return;
+  }
+  // janela que encolhe para largura de celular depois de carregar:
+  // desliga e solta o decodificador, entra o slideshow de fotos
+  if(telaCelular.addEventListener){
+    telaCelular.addEventListener("change", function(e){
+      if(!e.matches) return;
+      videos.forEach(function(v){
+        v.pause(); v.removeAttribute("src"); v.load();
+      });
+      ligaSlideshow();
+    });
+  }
+  function preparaVideo(video, imediato){
+    if(!video) return;
+    video.poster = "a-02c96f8088.jpg";
+    if(reduzMovimento || economizaDados) return;
+    var fonte = "a-4951d24f39.mp4";
+    // se o filme falhar, o poster de fundo já está atrás: nada quebra
+    var carregado = false, naTela = false;
+    function carrega(){
+      if(carregado) return;
+      carregado = true;
+      video.preload = "auto";
+      video.src = fonte;
+    }
+    function sincroniza(){
+      if(naTela && !document.hidden){
+        carrega();
+        var p = video.play();
+        if(p && p.catch) p.catch(function(){});
+      } else if(carregado){
+        video.pause();
+      }
+    }
+    if(!("IntersectionObserver" in window)){
+      if(imediato){ naTela = true; sincroniza(); }
+      return;
+    }
+    if(imediato) carrega();
+    else new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting) carrega();
+    }, {rootMargin:"600px 0px"}).observe(video);
+    new IntersectionObserver(function(entries){
+      naTela = entries[0].isIntersecting;
+      sincroniza();
+    }, {threshold:0.1}).observe(video);
+    document.addEventListener("visibilitychange", sincroniza);
+    // se o navegador segurar o autoplay, o primeiro toque destrava
+    document.addEventListener("pointerdown", function tenta(){
+      document.removeEventListener("pointerdown", tenta);
+      sincroniza();
+    });
+  }
+  preparaVideo(document.getElementById("hero-video"), true);
+  preparaVideo(document.getElementById("final-video"), false);
+})();
+
+// ===== cabeçalho: transparente no hero, fundo legível ao rolar =====
+// IntersectionObserver em vez de listener de scroll: zero leitura de
+// layout e zero trabalho por frame de rolagem. A margem superior de
+// -90px faz a troca quando o fim do hero passa sob o cabeçalho.
+(function(){
+  var header = document.querySelector("header.nav");
+  var hero = document.getElementById("hero");
+  if(!header || !hero) return;
+  if(!("IntersectionObserver" in window)){ header.classList.add("scrolled"); return; }
+  new IntersectionObserver(function(entries){
+    header.classList.toggle("scrolled", !entries[0].isIntersecting);
+  }, {rootMargin:"-90px 0px 0px 0px", threshold:0}).observe(hero);
+})();
+
+// ===== serviços: índice expansível + preview que segue o cursor =====
+(function(){
+  var servs = Array.prototype.slice.call(document.querySelectorAll(".serv"));
+  servs.forEach(function(serv){
+    var head = serv.querySelector(".serv-head");
+    head.addEventListener("click", function(){
+      var jaAberto = serv.classList.contains("open");
+      servs.forEach(function(s){
+        s.classList.remove("open");
+        s.querySelector(".serv-head").setAttribute("aria-expanded","false");
+      });
+      if(!jaAberto){
+        serv.classList.add("open");
+        head.setAttribute("aria-expanded","true");
+      }
+    });
+  });
+
+  var preview = document.getElementById("preview");
+  var previewImg = preview.querySelector("img");
+  var podeHover = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  if(podeHover && !reduzMovimento){
+    var tx=0, ty=0, px=0, py=0, ativo=false, raf=null;
+    function segue(){
+      px += (tx-px)*0.11; py += (ty-py)*0.11;
+      preview.style.left = px+"px"; preview.style.top = py+"px";
+      if(ativo || Math.abs(tx-px)>0.5 || Math.abs(ty-py)>0.5){ raf=requestAnimationFrame(segue); }
+      else raf=null;
+    }
+    servs.forEach(function(serv){
+      var head = serv.querySelector(".serv-head");
+      head.addEventListener("mouseenter", function(e){
+        if(serv.classList.contains("open")) return;
+        previewImg.src = head.dataset.img;
+        tx = px = e.clientX; ty = py = e.clientY;
+        ativo = true; preview.classList.add("on");
+        if(!raf) raf = requestAnimationFrame(segue);
+      });
+      head.addEventListener("mousemove", function(e){ tx=e.clientX; ty=e.clientY; });
+      head.addEventListener("mouseleave", function(){ ativo=false; preview.classList.remove("on"); });
+      head.addEventListener("click", function(){ preview.classList.remove("on"); });
+    });
+  }
+})();
+
+// ===== montador de pedido =====
+var $=function(id){return document.getElementById(id)};
+function parseNum(v){return parseFloat(String(v).replace(/\s/g,"").replace(",","."))}
+function fmt(n){return n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function update(){
+  var servico=$("f-servico").value, vidro=$("f-vidro").value, ferr=$("f-ferragem").value;
+  var bairro=$("f-bairro").value.trim(), obs=$("f-obs").value.trim();
+  var L=parseNum($("f-largura").value), A=parseNum($("f-altura").value);
+  var err=$("sim-err");
+  if(!(L>0)||!(A>0)||L>30||A>30){
+    err.textContent="Confira as medidas: use largura e altura em metros, ex.: 1,20 × 1,90.";
+    $("area").textContent="—"; $("calc").textContent="— × —";
+    $("msg").value="Preencha largura e altura em metros para gerar a mensagem do pedido.";
+    $("wa-send").href=waLink(WA_MSG_GERAL);
+    return;
+  }
+  err.textContent="";
+  var area=L*A;
+  $("calc").textContent=fmt(L)+" × "+fmt(A);
+  $("area").textContent=fmt(area);
+  $("dim-w").textContent="largura "+fmt(L)+" m";
+  $("dim-h").textContent="altura "+fmt(A)+" m";
+  var maxW=300,maxH=160,scale=Math.min(maxW/L,maxH/A);
+  var rect=$("rect");
+  rect.style.width=Math.max(46,L*scale)+"px";
+  rect.style.height=Math.max(46,A*scale)+"px";
+  var linhas=[
+    "Olá, VITRA! Quero pedir um orçamento.",
+    "",
+    "Serviço: "+servico,
+    "Medidas: "+fmt(L)+" m (largura) × "+fmt(A)+" m (altura) = "+fmt(area)+" m²",
+    "Vidro/acabamento: "+vidro,
+    "Ferragem/perfil: "+ferr,
+    "Bairro: "+(bairro||"[informar bairro]")
+  ];
+  if(obs) linhas.push("Observações: "+obs);
+  linhas.push("Foto do local: vou anexar junto com esta mensagem.","","Podem me passar os próximos passos?");
+  $("msg").value=linhas.join("\n");
+  $("wa-send").href=waLink($("msg").value);
+}
+["f-servico","f-vidro","f-ferragem","f-bairro","f-obs","f-largura","f-altura"].forEach(function(id){
+  $(id).addEventListener("input",update);
+  $(id).addEventListener("change",update);
+});
+update();
+
+$("copy").addEventListener("click",function(){
+  var msg=$("msg");
+  function done(){var c=$("copied");c.classList.add("on");setTimeout(function(){c.classList.remove("on")},3500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg.value).then(done,function(){msg.select();document.execCommand("copy");done()});
+  }else{msg.select();document.execCommand("copy");done()}
+});
+
+// ===== listas de opções próprias (legíveis em qualquer navegador) =====
+// O popup nativo do <select> herdava o esquema escuro da página e escondia
+// as opções. Aqui a lista é desenhada pela página: fundo claro, texto escuro.
+// O <select> original fica oculto só guardando o valor para o montador.
+(function(){
+  var abertos = [];
+  function fechaTodos(exceto){
+    abertos.forEach(function(c){ if(c !== exceto) c.fecha(); });
+  }
+  document.querySelectorAll(".field select").forEach(function(select){
+    var rotulo = document.querySelector('label[for="'+select.id+'"]');
+    var wrap = document.createElement("div");
+    wrap.className = "csel";
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "csel-btn";
+    btn.id = select.id + "-btn";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", select.id + "-list");
+    var btnTexto = document.createElement("span");
+    btn.appendChild(btnTexto);
+    btn.insertAdjacentHTML("beforeend", '<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="#2e6b50" stroke-width="1.8"/></svg>');
+    wrap.appendChild(btn);
+
+    var list = document.createElement("ul");
+    list.className = "csel-list";
+    list.id = select.id + "-list";
+    list.setAttribute("role", "listbox");
+    list.hidden = true;
+    if(rotulo){
+      rotulo.id = select.id + "-label";
+      rotulo.setAttribute("for", btn.id);
+      btn.setAttribute("aria-labelledby", rotulo.id + " " + btn.id);
+      list.setAttribute("aria-labelledby", rotulo.id);
+    }
+    var itens = Array.prototype.map.call(select.options, function(op, i){
+      var li = document.createElement("li");
+      li.id = select.id + "-opt-" + i;
+      li.setAttribute("role", "option");
+      li.textContent = op.textContent;
+      li.addEventListener("click", function(){ escolhe(i); fecha(); btn.focus(); });
+      li.addEventListener("mousemove", function(){ ativa(i); });
+      list.appendChild(li);
+      return li;
+    });
+    wrap.appendChild(list);
+
+    select.classList.add("native-hidden");
+    select.setAttribute("tabindex", "-1");
+    select.setAttribute("aria-hidden", "true");
+
+    var ativo = select.selectedIndex;
+    function sincroniza(){
+      btnTexto.textContent = select.options[select.selectedIndex].textContent;
+      itens.forEach(function(li, i){
+        li.setAttribute("aria-selected", i === select.selectedIndex ? "true" : "false");
+      });
+    }
+    function ativa(i){
+      ativo = Math.max(0, Math.min(itens.length - 1, i));
+      itens.forEach(function(li, j){ li.classList.toggle("active", j === ativo); });
+      btn.setAttribute("aria-activedescendant", itens[ativo].id);
+      itens[ativo].scrollIntoView({block:"nearest"});
+    }
+    function escolhe(i){
+      select.selectedIndex = i;
+      sincroniza();
+      select.dispatchEvent(new Event("input", {bubbles:true}));
+      select.dispatchEvent(new Event("change", {bubbles:true}));
+    }
+    function abre(){
+      fechaTodos(api);
+      wrap.classList.add("open");
+      list.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      ativa(select.selectedIndex);
+    }
+    function fecha(){
+      wrap.classList.remove("open");
+      list.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      btn.removeAttribute("aria-activedescendant");
+    }
+    var api = {fecha: fecha};
+    abertos.push(api);
+
+    btn.addEventListener("click", function(){
+      if(list.hidden) abre(); else fecha();
+    });
+    btn.addEventListener("keydown", function(e){
+      var aberto = !list.hidden;
+      if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+        e.preventDefault();
+        if(!aberto) abre();
+        else ativa(ativo + (e.key === "ArrowDown" ? 1 : -1));
+      } else if(e.key === "Home" && aberto){ e.preventDefault(); ativa(0); }
+      else if(e.key === "End" && aberto){ e.preventDefault(); ativa(itens.length - 1); }
+      else if((e.key === "Enter" || e.key === " ") && aberto){
+        e.preventDefault(); escolhe(ativo); fecha();
+      } else if(e.key === "Escape" && aberto){ e.preventDefault(); fecha(); }
+      else if(e.key === "Tab" && aberto){ fecha(); }
+      else if(e.key.length === 1 && e.key !== " "){
+        var letra = e.key.toLowerCase();
+        for(var k = 1; k <= itens.length; k++){
+          var idx = (ativo + k) % itens.length;
+          if(itens[idx].textContent.trim().toLowerCase().charAt(0) === letra){
+            if(!aberto) abre();
+            ativa(idx);
+            break;
+          }
+        }
+      }
+    });
+    select.addEventListener("change", sincroniza);
+    sincroniza();
+  });
+  document.addEventListener("click", function(e){
+    if(!e.target.closest(".csel")) fechaTodos(null);
+  });
+})();
+
+// botões de serviço alimentam o montador de pedido
+document.querySelectorAll("[data-servico]").forEach(function(b){
+  b.addEventListener("click",function(){
+    $("f-servico").value=b.dataset.servico;
+    $("f-servico").dispatchEvent(new Event("change", {bubbles:true}));
+    update();
+    document.getElementById("orcamento").scrollIntoView({behavior:(reduzMovimento||telaCelular.matches)?"auto":"smooth"});
+  });
+});
+
+// ===== manifesto: palavras acendem conforme a rolagem =====
+(function(){
+  var el = document.getElementById("scrub");
+  // no celular o manifesto é texto estático elegante: animar opacidade
+  // palavra a palavra a cada frame de rolagem era fonte de engasgo
+  if(!el || reduzMovimento || telaCelular.matches) return;
+  function envolve(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(child){
+      if(child.nodeType===3){
+        var frag=document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach(function(parte){
+          if(!parte) return;
+          if(/^\s+$/.test(parte)){ frag.appendChild(document.createTextNode(" ")); }
+          else{
+            var s=document.createElement("span");
+            s.className="w"+(node.classList && node.classList.contains("acc") ? " acc" : "");
+            s.textContent=parte;
+            frag.appendChild(s);
+          }
+        });
+        node.replaceChild(frag, child);
+      } else if(child.nodeType===1){ envolve(child); }
+    });
+  }
+  envolve(el);
+  var palavras = el.querySelectorAll(".w");
+  el.dataset.scrubReady="1";
+  window.__scrubPalavras = palavras;
+  window.__scrubEl = el;
+})();
+
+// ===== rolagem: progresso, parallax discreto e manifesto =====
+var progress = document.getElementById("progress");
+var plxImgs = Array.prototype.slice.call(document.querySelectorAll("[data-plx]"));
+// parallax só no desktop com mouse: no celular ele compete com o vídeo
+var podeParallax = !reduzMovimento && !telaCelular.matches &&
+  window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+var ticking = false, acesasAntes = -1;
+var maxScroll = 0, vhCache = window.innerHeight;
+function medePagina(){
+  vhCache = window.innerHeight;
+  maxScroll = document.documentElement.scrollHeight - vhCache;
+}
+function onScroll(){
+  var y = window.scrollY || 0;
+  progress.style.transform = "scaleX(" + (maxScroll > 0 ? Math.min(1, y / maxScroll) : 0) + ")";
+  if(!reduzMovimento){
+    var vh = vhCache;
+    if(podeParallax) plxImgs.forEach(function(img){
+      var r = img.parentElement.getBoundingClientRect();
+      if(r.bottom < -80 || r.top > vh + 80) return;
+      var centro = r.top + r.height / 2 - vh / 2;
+      var desloc = Math.max(-34, Math.min(34, centro * -0.045));
+      img.style.transform = "scale(1.13) translateY(" + desloc.toFixed(1) + "px)";
+    });
+    if(window.__scrubEl){
+      var r2 = window.__scrubEl.getBoundingClientRect();
+      var inicio = vh*0.88, fim = vh*0.34;
+      var p = Math.max(0, Math.min(1, (inicio - r2.top) / (inicio - fim)));
+      var total = window.__scrubPalavras.length;
+      var acesas = Math.floor(p * total);
+      if(acesas !== acesasAntes){
+        acesasAntes = acesas;
+        window.__scrubPalavras.forEach(function(w,i){
+          w.style.opacity = i < acesas ? "1" : "";
+        });
+      }
+    }
+  }
+  ticking = false;
+}
+// no celular não há listener de scroll nem rAF: progresso oculto,
+// manifesto estático e parallax desligado — a rolagem é só do navegador
+if(!telaCelular.matches){
+  medePagina();
+  window.addEventListener("scroll", function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  window.addEventListener("resize", function(){ medePagina(); onScroll(); });
+  window.addEventListener("load", function(){ medePagina(); onScroll(); });
+  onScroll();
+}
+
+// ===== revelações =====
+(function(){
+  var titulo = document.getElementById("hero-title");
+  requestAnimationFrame(function(){
+    setTimeout(function(){ titulo.classList.add("in"); }, 320);
+    document.querySelectorAll(".hero .rv").forEach(function(el){ el.classList.add("in"); });
+  });
+  if("IntersectionObserver" in window && !reduzMovimento){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:0.05, rootMargin:"0px 0px 14% 0px"});
+    document.querySelectorAll(".rv:not(.hero .rv)").forEach(function(el){ io.observe(el); });
+  }else{
+    document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
